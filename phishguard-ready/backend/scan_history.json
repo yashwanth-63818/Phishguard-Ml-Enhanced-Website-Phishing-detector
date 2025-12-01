@@ -1,0 +1,202 @@
+[
+  {
+    "url": "amazon.com",
+    "status": "safe",
+    "timestamp": "2025-09-24 12:54:57"
+  },
+  {
+    "url": "flipkart.com",
+    "status": "safe",
+    "timestamp": "2025-09-24 12:54:48"
+  },
+  {
+    "url": "http://example.com",
+    "status": "safe",
+    "timestamp": "2025-09-24 12:46:56"
+  },
+  {
+    "url": "http://example.com",
+    "status": "safe",
+    "timestamp": "2025-09-24 12:41:34"
+  },
+  {
+    "url": "https://www.flipkart.com/mobile-phones-store?param=4111&fm=neo%2Fmerchandising&iid=M_8dae427b-660c-4c49-a6dd-9dbf55faf205_1_X1NCR146KC29_MC.AH1NTIJZ241Z&otracker=hp_rich_navigation_2_1.navigationCard.RICH_NAVIGATION_Mobiles%2B%26%2BTablets_AH1NTIJZ241Z&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_2_L0_view-all&cid=AH1NTIJZ241Z",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:18:29"
+  },
+  {
+    "url": "https://www.flipkart.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 12:17:12"
+  },
+  {
+    "url": "https://www.flipkart.com/elec-b2b-store?fm=neo%2Fmerchandising&iid=M_a6ccd490-6471-4ae7-8fb2-01a51756d4c4_1_X1NCR146KC29_MC.8S96M66IX7U4&otracker=hp_rich_navigation_2_1.navigationCard.RICH_NAVIGATION_Electronics~Electronics%2BGST%2BStore_8S96M66IX7U4&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_2_L1_view-all&cid=8S96M66IX7U4",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:17:03"
+  },
+  {
+    "url": "https://www.flipkart.com/elec-b2b-store?fm=neo%2Fmerchandising&iid=M_a6ccd490-6471-4ae7-8fb2-01a51756d4c4_1_X1NCR146KC29_MC.8S96M66IX7U4&otracker=hp_rich_navigation_2_1.navigationCard.RICH_NAVIGATION_Electronics~Electronics%2BGST%2BStore_8S96M66IX7U4&otracker1=hp_rich_navigation_PINNED_neo%2Fmerchandising_NA_NAV_EXPANDABLE_navigationCard_cc_2_L1_view-all&cid=8S96M66IX7U4",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:16:31"
+  },
+  {
+    "url": "https://www.flipkart.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 12:16:11"
+  },
+  {
+    "url": "https://www.dell.com/en-in/shop/laptop-notebook-computers/dell-latitude-7410-14-2-in-1-laptop/spd/latitude-14-7410-2-in-1-chrome-laptop",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:15:42"
+  },
+  {
+    "url": "https://www.google.com/search?q=dell+latitude+7410+i5+&sca_esv=0594ea3e66c3f3c4&sxsrf=AE3TifNUwHt77Ey2k6AGxpa1qqi3SPpcYw%3A1757745884583&ei=3BLFaJ6eI5zD4-EPkKiOuQs&ved=0ahUKEwie_LjYkdWPAxWc4TgGHRCUI7cQ4dUDCBA&uact=5&oq=dell+latitude+7410+i5+&gs_lp=Egxnd3Mtd2l6LXNlcnAiFmRlbGwgbGF0aXR1ZGUgNzQxMCBpNSAyChAjGIAEGCcYigUyDRAuGIAEGEMY5QQYigUyChAAGIAEGBQYhwIyBRAAGIAEMgoQABiABBhDGIoFMgUQABiABDIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgAQyHBAuGIAEGEMY5QQYigUYlwUY3AQY3gQY4ATYAQFIkxVQqgRY5w9wAXgBkAEAmAHVAqABxA2qAQcwLjguMC4yuAEDyAEA-AEBmAIEoALlBcICChAAGLADGNYEGEfCAg0QABiABBiwAxhDGIoFwgIOEAAYsAMY5AIY1gTYAQHCAhYQLhiABBiwAxhDGOUEGMgDGIoF2AEBmAMAiAYBkAYQugYGCAEQARgJkgcHMS4xLjEuMaAHsXOyBwcwLjEuMS4xuAfPBcIHBTMtMi4yyAdd&sclient=gws-wiz-serp",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:15:17"
+  },
+  {
+    "url": "https://www.amazon.in/Dell-Latitude-7410-Notebook-i5-10310U/dp/B08B9Q7GYV",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:15:01"
+  },
+  {
+    "url": "https://www.google.com/search?q=dell+latitude+7410+i5+&sca_esv=0594ea3e66c3f3c4&sxsrf=AE3TifNUwHt77Ey2k6AGxpa1qqi3SPpcYw%3A1757745884583&ei=3BLFaJ6eI5zD4-EPkKiOuQs&ved=0ahUKEwie_LjYkdWPAxWc4TgGHRCUI7cQ4dUDCBA&uact=5&oq=dell+latitude+7410+i5+&gs_lp=Egxnd3Mtd2l6LXNlcnAiFmRlbGwgbGF0aXR1ZGUgNzQxMCBpNSAyChAjGIAEGCcYigUyDRAuGIAEGEMY5QQYigUyChAAGIAEGBQYhwIyBRAAGIAEMgoQABiABBhDGIoFMgUQABiABDIFEAAYgAQyBRAAGIAEMgUQABiABDIFEAAYgAQyHBAuGIAEGEMY5QQYigUYlwUY3AQY3gQY4ATYAQFIkxVQqgRY5w9wAXgBkAEAmAHVAqABxA2qAQcwLjguMC4yuAEDyAEA-AEBmAIEoALlBcICChAAGLADGNYEGEfCAg0QABiABBiwAxhDGIoFwgIOEAAYsAMY5AIY1gTYAQHCAhYQLhiABBiwAxhDGOUEGMgDGIoF2AEBmAMAiAYBkAYQugYGCAEQARgJkgcHMS4xLjEuMaAHsXOyBwcwLjEuMS4xuAfPBcIHBTMtMi4yyAdd&sclient=gws-wiz-serp",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:14:55"
+  },
+  {
+    "url": "https://www.flipkart.com/search?q=dell+latitude+7410+i5+laptop&sid=6bo%2Cb5g&as=on&as-show=on&otracker=AS_QueryStore_OrganicAutoSuggest_1_18_na_na_ps&otracker1=AS_QueryStore_OrganicAutoSuggest_1_18_na_na_ps&as-pos=1&as-type=RECENT&suggestionId=dell+latitude+7410+i5+laptop%7CLaptops&requestId=f4684e94-c548-4c88-9b7a-48aee660efd3&as-backfill=on",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:14:07"
+  },
+  {
+    "url": "https://www.flipkart.com/flipkart-smartbuy-full-body-laptop-skin-sticker-itachi-kingdom-self-adhesive-vinyl-compatible-15-6-inch/p/itmbdde500965980?pid=LSDGW9YSZJBPTE3R&lid=LSTLSDGW9YSZJBPTE3REZHWW0&marketplace=FLIPKART&q=laptop+stickers+full+body+15.6&store=6bo%2Fai3&srno=s_1_37&otracker=AS_QueryStore_OrganicAutoSuggest_1_23_na_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_23_na_na_na&fm=organic&iid=5cecdceb-f834-4320-ae79-e219a07872e2.LSDGW9YSZJBPTE3R.SEARCH&ppt=pp&ppn=pp&ssid=0154qc1pjk0000001757745800306&qH=f7a17673983d6426",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:13:37"
+  },
+  {
+    "url": "https://www.flipkart.com/search?q=laptop+stickers+full+body+15.6&sid=6bo%2Cai3&as=on&as-show=on&otracker=AS_QueryStore_OrganicAutoSuggest_1_23_na_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_23_na_na_na&as-pos=1&as-type=RECENT&suggestionId=laptop+stickers+full+body+15.6%7CLaptop+Accessories&requestId=d24d9ee6-2ffa-4ff6-bf71-823c5d36910e&as-searchtext=laptop%20stickers%20for%2015.",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:13:20"
+  },
+  {
+    "url": "https://www.flipkart.com/acer-aspire-intel-core-i5-12th-gen-12450h-16-gb-512-gb-ssd-windows-11-home-al15-52h-thin-light-laptop/p/itmc262e2fa338ce?pid=COMH59E4SZYVDQUU&lid=LSTCOMH59E4SZYVDQUU1KQHXN&marketplace=FLIPKART&q=acer+aspire+lite+i5+12450h&store=6bo%2Fb5g&srno=s_1_1&otracker=AS_QueryStore_OrganicAutoSuggest_1_15_sc_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_15_sc_na_na&fm=organic&iid=a486d412-ae64-46bc-9f34-bd1f55243977.COMH59E4SZYVDQUU.SEARCH&ppt=hp&ppn=homepage&ssid=40f45gxusg0000001757745733445&qH=af79eff051b6c2fb",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:12:20"
+  },
+  {
+    "url": "https://www.flipkart.com/search?q=acer+aspire+lite+i5+12450h&sid=6bo%2Cb5g&as=on&as-show=on&otracker=AS_QueryStore_OrganicAutoSuggest_1_15_sc_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_15_sc_na_na&as-pos=1&as-type=RECENT&suggestionId=acer+aspire+lite+i5+12450h%7CLaptops&requestId=2e537e1b-4021-4fd7-bf06-93a01783523b&as-searchtext=acer%20aspire%20lite%20i5%2012450h",
+    "status": "safe",
+    "timestamp": "2025-09-13 12:12:14"
+  },
+  {
+    "url": "amazon.com",
+    "status": "safe",
+    "timestamp": "2025-09-13 11:35:10"
+  },
+  {
+    "url": "https://www.amazon.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 11:34:38"
+  },
+  {
+    "url": "https://www.flipkart.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 11:34:32"
+  },
+  {
+    "url": "flipkart.com",
+    "status": "safe",
+    "timestamp": "2025-09-13 11:34:15"
+  },
+  {
+    "url": "https://www.flipkart.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 11:33:59"
+  },
+  {
+    "url": "https://www.flipkart.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 11:22:56"
+  },
+  {
+    "url": "flipkart.com",
+    "status": "safe",
+    "timestamp": "2025-09-13 11:22:45"
+  },
+  {
+    "url": "https://www.amazon.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 11:22:21"
+  },
+  {
+    "url": "https://www.flipkart.com/",
+    "status": "phishing",
+    "timestamp": "2025-09-13 11:21:35"
+  },
+  {
+    "url": "flipkart.com",
+    "status": "safe",
+    "timestamp": "2025-09-13 11:21:09"
+  },
+  {
+    "url": "flipkart.com",
+    "status": "safe",
+    "timestamp": "2025-09-13 09:58:07"
+  },
+  {
+    "url": "danger",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:50:39"
+  },
+  {
+    "url": "danger.com",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:42"
+  },
+  {
+    "url": "admksfms",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:27"
+  },
+  {
+    "url": "admksfms",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:27"
+  },
+  {
+    "url": "admksfms",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:26"
+  },
+  {
+    "url": "admksfms",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:17"
+  },
+  {
+    "url": "danger",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:11"
+  },
+  {
+    "url": "danger",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:10"
+  },
+  {
+    "url": "flipkart.com",
+    "status": "safe",
+    "timestamp": "2025-09-12 00:48:02"
+  },
+  {
+    "url": "https://flipkart.com",
+    "status": "safe",
+    "timestamp": "2025-09-11 21:45:10"
+  },
+  {
+    "url": "https://example.com",
+    "status": "safe",
+    "timestamp": "2025-09-11 21:43:31"
+  }
+]
