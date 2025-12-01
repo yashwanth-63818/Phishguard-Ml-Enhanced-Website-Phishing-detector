@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Dashboard</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            background: rgba(255,255,255,0.1); 
+            padding: 20px; 
+            border-radius: 15px; 
+            backdrop-filter: blur(10px);
+        }
+        h1 { 
+            text-align: center; 
+            margin-bottom: 30px; 
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .dashboard-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            margin-bottom: 30px; 
+        }
+        .card { 
+            background: rgba(255,255,255,0.2); 
+            padding: 20px; 
+            border-radius: 10px; 
+            text-align: center; 
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .card h3 { 
+            margin: 0 0 10px 0; 
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .card p { 
+            font-size: 2rem; 
+            font-weight: bold; 
+            margin: 0; 
+            color: #fff;
+        }
+        .confusion-matrix { 
+            background: rgba(255,255,255,0.2); 
+            padding: 20px; 
+            border-radius: 10px; 
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .confusion-matrix h3 { 
+            text-align: center; 
+            margin-bottom: 20px; 
+            font-size: 1.3rem;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: center; 
+            border: 1px solid rgba(255,255,255,0.3);
+            font-weight: bold;
+        }
+        th { 
+            background: rgba(255,255,255,0.2); 
+            font-size: 1.1rem;
+        }
+        .status { 
+            text-align: center; 
+            margin-top: 20px; 
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .loading { color: #ffd700; }
+        .error { color: #ff6b6b; }
+        .success { color: #51cf66; }
+        .refresh-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px;
+            backdrop-filter: blur(5px);
+        }
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ PhishGuard Dashboard</h1>
+        
+        <div class="status" id="status">
+            <span class="loading">Loading metrics...</span>
+            <button class="refresh-btn" onclick="loadMetrics()">Refresh Metrics</button>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Accuracy</h3>
+                <p id="accuracy">--</p>
+            </div>
+            <div class="card">
+                <h3>Precision (Normal)</h3>
+                <p id="precision_normal">--</p>
+            </div>
+            <div class="card">
+                <h3>Recall (Normal)</h3>
+                <p id="recall_normal">--</p>
+            </div>
+            <div class="card">
+                <h3>Precision (Phishing)</h3>
+                <p id="precision_phishing">--</p>
+            </div>
+            <div class="card">
+                <h3>Recall (Phishing)</h3>
+                <p id="recall_phishing">--</p>
+            </div>
+            <div class="card">
+                <h3>F1 Score (Normal)</h3>
+                <p id="f1_normal">--</p>
+            </div>
+        </div>
+        
+        <div class="confusion-matrix">
+            <h3>Confusion Matrix</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Actual / Predicted</th>
+                        <th>Normal</th>
+                        <th>Phishing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>Actual Normal</th>
+                        <td id="cm_00">--</td>
+                        <td id="cm_01">--</td>
+                    </tr>
+                    <tr>
+                        <th>Actual Phishing</th>
+                        <td id="cm_10">--</td>
+                        <td id="cm_11">--</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let metricsCache = null;
+        let lastUpdateTime = null;
+
+        async function loadMetrics() {
+            const statusEl = document.getElementById('status');
+            statusEl.innerHTML = '<span class="loading">🔄 Calculating metrics...</span>';
+            
+            try {
+                console.log('Fetching metrics from server...');
+                const response = await fetch('http://127.0.0.1:5000/metrics');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('Metrics response:', data);
+                
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                if (data.metrics) {
+                    updateDashboard(data.metrics);
+                    metricsCache = data;
+                    lastUpdateTime = new Date();
+                    statusEl.innerHTML = `<span class="success">✅ Metrics updated at ${lastUpdateTime.toLocaleTimeString()}</span>
+                                         <button class="refresh-btn" onclick="loadMetrics()">Refresh Metrics</button>`;
+                } else {
+                    throw new Error('No metrics data in response');
+                }
+                
+            } catch (error) {
+                console.error('Error loading metrics:', error);
+                statusEl.innerHTML = `<span class="error">❌ Error: ${error.message}</span>
+                                     <button class="refresh-btn" onclick="loadMetrics()">Retry</button>`;
+                
+                // Show placeholder values
+                document.querySelectorAll('.card p, td').forEach(el => {
+                    if (el.id && el.id !== 'status') el.textContent = 'Error';
+                });
+            }
+        }
+        
+        function updateDashboard(metrics) {
+            console.log('Updating dashboard with:', metrics);
+            
+            // Update percentage metrics
+            const percentageFields = ['accuracy', 'precision_normal', 'recall_normal', 'precision_phishing', 'recall_phishing', 'f1_normal'];
+            percentageFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (element && metrics[field] !== undefined) {
+                    element.textContent = `${(metrics[field] * 100).toFixed(2)}%`;
+                }
+            });
+            
+            // Update confusion matrix
+            const confusionFields = ['cm_00', 'cm_01', 'cm_10', 'cm_11'];
+            confusionFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (element && metrics[field] !== undefined) {
+                    element.textContent = metrics[field];
+                }
+            });
+        }
+        
+        // Auto-refresh every 30 seconds
+        function startAutoRefresh() {
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    loadMetrics();
+                }
+            }, 30000);
+        }
+        
+        // Load metrics when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Dashboard loaded, fetching metrics...');
+            loadMetrics();
+            startAutoRefresh();
+        });
+        
+        // Test server connectivity
+        async function testConnection() {
+            try {
+                const response = await fetch('http://127.0.0.1:5000/health');
+                console.log('Server health check:', response.status);
+                return response.ok;
+            } catch (error) {
+                console.error('Server connection test failed:', error);
+                return false;
+            }
+        }
+        
+        // Test connection on page load
+        testConnection().then(connected => {
+            if (!connected) {
+                document.getElementById('status').innerHTML = 
+                    '<span class="error">❌ Cannot connect to server. Please ensure Flask app is running on port 5000.</span>';
+            }
+        });
+    </script>
+</body>
+</html>

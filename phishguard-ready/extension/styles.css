@@ -1,0 +1,409 @@
+/* ===== GENERAL STYLES ===== */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png"), linear-gradient(135deg, #1a1c2c, #2a2d3e);
+  color: #f0f0f0;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { margin: 0; }
+
+/* ===== HEADER ===== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 20px;
+  background: #1f2235;
+  position: relative;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-logo img {
+  width: 120px;
+  height: 120px;
+}
+
+.header-text h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #00d4ff, #ff6b6b, #ffd93d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.header-text p {
+  font-size: 1rem;
+  color: #aaa;
+}
+
+/* ===== MENU BUTTON ===== */
+.menu-btn {
+  position: absolute;
+  left: 20px;
+  top: 25px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ===== NAVIGATION ===== */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: #292c3e;
+  padding: 10px;
+}
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.nav-links a.active, .nav-links a:hover {
+  background: #00d4ff;
+  color: black;
+}
+
+/* ===== SECTIONS ===== */
+.section { display: none; padding: 30px; }
+.section.active { display: block; text-align: center; }
+
+/* ===== SCANNER ===== */
+.scanner-box {
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  max-width: 500px;
+}
+.scanner-box input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 25px 0 0 25px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+.scanner-box button {
+  background: #00d4ff;
+  border: none;
+  border-radius: 0 25px 25px 0;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+.scanner-box button i { color: #000; }
+.scanner-box button:hover { background: #00aacc; }
+
+/* ===== QUICK STATS ===== */
+.stats-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 25px;
+}
+.stat-card {
+  background: rgba(0,0,0,0.6);
+  padding: 15px 25px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 120px;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+.card {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 12px;
+}
+.confusion-matrix {
+  margin: 20px auto;
+  border-collapse: collapse;
+  background: rgba(0,0,0,0.6);
+}
+.confusion-matrix th, .confusion-matrix td {
+  border: 1px solid #444;
+  padding: 10px 20px;
+}
+
+/* ===== SCAN HISTORY ===== */
+#history-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 1;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: #2a2d3e;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#history-table th, #history-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid #3a3d4e;
+    font-size: 1rem;
+}
+
+#history-table th {
+    background-color: #1f2235;
+    color: #00d4ff;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+#history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#history-table tbody tr:hover {
+    background-color: #3a3d4e;
+}
+
+#history-table tbody tr td:nth-child(2) {
+    text-align: center;
+}
+
+#history-table .status-safe, #history-table .status-phishing {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-weight: bolder;
+    display:grid;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+}
+
+#history-table tbody tr td:nth-child(2) {
+    text-align:justify;
+}
+
+#history-table .status-safe {
+    background-color: #00ff00;
+    color: #ffffff;
+    border: 1px solid #000000;
+}
+
+#history-table .status-phishing {
+    background-color: #e76f51;
+    color: #ffffff;
+    border: 1px solid #e76f51;
+}
+
+#clear-history {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px; /* Oval shape */
+    background-color: #ff6b6b;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#clear-history:hover {
+    background-color: #d90429;
+}
+
+/* ===== HISTORY ===== */
+.history-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+.search-history {
+  flex: 0 1 50%;
+  padding: 12px 18px;
+  border: 2px solid rgba(0,212,255,0.4);
+  border-radius: 25px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 1rem;
+}
+.clear-btn {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #ff6b6b, #d90429);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px 30px 30px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.clear-btn:hover { background: linear-gradient(135deg, #ff4d4d, #a4001d); }
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px; /* hidden by default */
+  width: 240px;
+  height: 100%;
+  background: #1e1e2f;
+  color: white;
+  padding: 20px;
+  transition: left 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1000;
+}
+.sidebar.active {
+  left: 0;
+  box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+}
+.sidebar a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  padding: 10px 0;
+  border-bottom: 1px solid #333;
+}
+.sidebar a:hover { color: #00d4ff; }
+
+/* ===== OVERLAY ===== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 900;
+}
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== ACCOUNT ===== */
+.account-box {
+  background: rgba(0,0,0,0.6);
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+.profile-info i {
+  font-size: 4rem;
+  color: #00d4ff;
+}
+.account-actions {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.account-actions button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.account-actions button:hover { opacity: 0.8; }
+.account-actions button:nth-child(1) { background: #0077b6; color: #fff; }
+.account-actions button:nth-child(2) { background: #ffb703; color: #000; }
+.account-actions button:nth-child(3) { background: #d90429; color: #fff; }
+
+.account-stats {
+  margin-top: 20px;
+  text-align: left;
+}
+
+/* ===== SETTINGS ===== */
+.settings-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: rgba(0,0,0,0.6);
+  padding: 15px;
+  border-radius: 12px;
+  max-width: 400px;
+  margin: auto;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 25px;
+}
+.switch input { display: none; }
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 25px;
+  transition: 0.4s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px; width: 18px;
+  left: 4px; bottom: 4px;
+  background-color: white;
+  border-radius: 50%;
+  transition: 0.4s;
+}
+input:checked + .slider {
+  background-color: #00d4ff;
+}
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+  background: #121212;
+  color: #f0f0f0;
+}
+body.dark-mode header,
+body.dark-mode footer,
+body.dark-mode .nav-links,
+body.dark-mode .sidebar {
+  background: #181818;
+}
+body.dark-mode .card,
+body.dark-mode .stat-card,
+body.dark-mode .account-box,
+body.dark-mode .settings-box,
+body.dark-mode .confusion-matrix {
+  background: rgba(255,255,255,0.05);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #1f2235;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  color: #888;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhishGuard - Advanced Phishing Protection</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="all.css">
+  <style>
+    .icon-svg { width: 1em; height: 1em; vertical-align: middle; fill: currentColor; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <h2>Menu</h2>
+    <a href="#" id="dashboard-link"><i class="fas fa-chart-bar"></i> Dashboard</a>
+    <a href="#" id="settings-link"><i class="fas fa-cog"></i> Settings</a>
+    <a href="#" id="account-link"><i class="fas fa-user"></i> Account</a>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay"></div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Header -->
+    <header>
+      <button class="menu-btn" id="menu-btn"><i class="fas fa-bars"></i></button>
+      <div class="header-logo">
+        <img src="icon.png" alt="PhishGuard Logo">
+        <div class="header-text">
+          <h1>PhishGuard</h1>
+          <p>Advanced Phishing Protection System</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-links">
+      <a href="#" class="active" id="scanner-link"><i class="fas fa-search"></i> URL Scanner</a>
+      <a href="#" id="history-link"><i class="fas fa-history"></i> Scan History</a>
+    </nav>
+
+    <!-- Scanner Section -->
+    <section id="scanner" class="section active">
+      <h2>URL Security Scanner</h2>
+      <p>Enter a URL to check if it's safe or potentially malicious</p>
+      <div class="scanner-box">
+        <input type="text" id="url-input" placeholder="https://example.com" />
+        <button id="scan-btn"><i class="fas fa-search"></i></button>
+      </div>
+      <div id="result"></div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="total-scans">0</h3>
+          <p>Total Scans</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="threats-blocked">0</h3>
+          <p>Threats Blocked</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="safe-sites">0</h3>
+          <p>Safe Sites</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section">
+      <h2>Dashboard</h2>
+      <div class="dashboard-grid">
+        <div class="card"><h3>Accuracy</h3><p id="accuracy">0%</p></div>
+        <div class="card"><h3>Precision (Normal)</h3><p id="precision_normal">0%</p></div>
+        <div class="card"><h3>Recall (Normal)</h3><p id="recall_normal">0%</p></div>
+        <div class="card"><h3>F1 Score (Normal)</h3><p id="f1_normal">0%</p></div>
+        <div class="card"><h3>Precision (Phishing)</h3><p id="precision_phishing">0%</p></div>
+        <div class="card"><h3>Recall (Phishing)</h3><p id="recall_phishing">0%</p></div>
+      </div>
+
+      <h3>Confusion Matrix</h3>
+      <table class="confusion-matrix">
+        <tr><th></th><th>Predicted Normal</th><th>Predicted Phishing</th></tr>
+        <tr><th>Actual Normal</th><td id="cm_00">0</td><td id="cm_01">0</td></tr>
+        <tr><th>Actual Phishing</th><td id="cm_10">0</td><td id="cm_11">0</td></tr>
+      </table>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="section">
+      <h2>Scan History</h2>
+      <div class="history-controls">
+        <input type="text" class="search-history" placeholder="Search history..." id="search-filter">
+      </div>
+      <table id="history-table">
+          <thead>
+              <tr>
+                  <th>URL</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Time</th>
+              </tr>
+          </thead>
+          <tbody>
+              <!-- History will be inserted here -->
+          </tbody>
+      </table>
+      <button id="clear-history">Clear History</button>
+    </section>
+
+    <!-- Account Section -->
+    <section id="account" class="section">
+      <h2>Account</h2>
+      <div class="account-box">
+        <div class="profile-info">
+          <i class="fas fa-user-circle"></i>
+          <h3>John Doe</h3>
+          <p>Email: johndoe@example.com</p>
+        </div>
+
+        <div class="account-actions">
+          <button id="change-password-btn"><i class="fas fa-key"></i> Change Password</button>
+          <button id="toggle-2fa-btn"><i class="fas fa-shield-alt"></i> Toggle 2FA</button>
+          <button id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <div class="account-stats">
+          <h3>Usage Stats</h3>
+          <p>Total Scans: <span id="acc-total-scans">0</span></p>
+          <p>Threats Blocked: <span id="acc-threats-blocked">0</span></p>
+          <p>Last Login: <span id="last-login">-</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section id="settings" class="section">
+      <h2>Settings</h2>
+      <div class="settings-box">
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle">
+          <span class="slider"></span>
+        </label>
+        <span>Dark Mode</span>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 PhishGuard - Advanced Phishing Protection System. All rights reserved.</p>
+      <small>Powered by Machine Learning & Real-time Threat Intelligence</small>
+    </footer>
+  </div>
+    <script src="script.js"></script>
+</body>
+</html>
